@@ -1,0 +1,161 @@
+@booking_app_HostAddress = http://localhost:5218
+
+### Register
+POST {{booking_app_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "kimrith",
+  "email": "kimrith@example.com",
+  "password": "P@ssw0rd123",
+  "confirm_password": "P@ssw0rd123",
+  "first_name": "Kimrith",
+  "last_name": "Chey",
+  "phone_number": "012345678"
+}
+
+### Login (username or email)
+# @name login
+POST {{booking_app_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username_or_email": "kimrith",
+  "password": "P@ssw0rd123"
+}
+
+### Current user (requires Bearer token from login)
+GET {{booking_app_HostAddress}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Accept: application/json
+
+### Get roles (paged)
+GET {{booking_app_HostAddress}}/api/roles?page_number=1&page_size=10
+Accept: application/json
+
+### Get role by id
+GET {{booking_app_HostAddress}}/api/roles/13
+Accept: application/json
+
+### Create role
+POST {{booking_app_HostAddress}}/api/roles
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Content-Type: application/json
+
+{
+  "code": "MANAGER",
+  "name": "Manager",
+  "description": "Manages bookings and schedules"
+}
+
+### Update role
+PUT {{booking_app_HostAddress}}/api/roles/13
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Content-Type: application/json
+
+{
+  "code": "ADMIN",
+  "name": "Administrator",
+  "description": "Full system access",
+  "is_active": true
+}
+
+### Delete role (soft delete)
+DELETE {{booking_app_HostAddress}}/api/roles/13
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Accept: application/json
+
+### Get permissions (paged)
+GET {{booking_app_HostAddress}}/api/permissions?page_number=1&page_size=10
+Accept: application/json
+
+### Get permission by id
+GET {{booking_app_HostAddress}}/api/permissions/1
+Accept: application/json
+
+### Create permission
+POST {{booking_app_HostAddress}}/api/permissions
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Content-Type: application/json
+
+{
+  "code": "BOOKING.VIEW",
+  "name": "View Bookings",
+  "module": "Booking",
+  "description": "Allows viewing bookings"
+}
+
+### Update permission
+PUT {{booking_app_HostAddress}}/api/permissions/1
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Content-Type: application/json
+
+{
+  "code": "BOOKING.MANAGE",
+  "name": "Manage Bookings",
+  "module": "Booking",
+  "description": "Allows full booking management",
+  "is_active": true
+}
+
+### Delete permission (soft delete)
+DELETE {{booking_app_HostAddress}}/api/permissions/1
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Accept: application/json
+
+### Get user roles (paged)
+GET {{booking_app_HostAddress}}/api/user-roles?page_number=1&page_size=10
+Accept: application/json
+
+### Get roles for a user
+GET {{booking_app_HostAddress}}/api/user-roles/users/1
+Accept: application/json
+
+### Assign role to user
+POST {{booking_app_HostAddress}}/api/user-roles
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "role_id": 1
+}
+
+### Remove role from user (soft delete)
+DELETE {{booking_app_HostAddress}}/api/user-roles/1/1
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Accept: application/json
+
+### Get user permissions (paged)
+GET {{booking_app_HostAddress}}/api/user-permissions?page_number=1&page_size=10
+Accept: application/json
+
+### Get permissions for a user
+GET {{booking_app_HostAddress}}/api/user-permissions/users/1
+Accept: application/json
+
+### Assign permission to user
+POST {{booking_app_HostAddress}}/api/user-permissions
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "permission_id": 1,
+  "is_granted": true
+}
+
+### Update user permission
+PUT {{booking_app_HostAddress}}/api/user-permissions/1/1
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Content-Type: application/json
+
+{
+  "is_granted": false,
+  "is_active": true
+}
+
+### Remove user permission (soft delete) - delete_by comes from the logged-in user
+DELETE {{booking_app_HostAddress}}/api/user-permissions/1/1
+Authorization: Bearer {{login.response.body.$.data.access_token}}
+Accept: application/json
